@@ -1311,8 +1311,31 @@
       "default_province_md": null,
       "sort_order": 66,
       "active": true
+    },
+    {
+      "id": 138,
+      "province_id": 1,
+      "survey_type_id": 2,
+      "table_no": "A208表",
+      "name": "大型养殖场加",
+      "content": "",
+      "period": "",
+      "table_type": "",
+      "unit": "",
+      "exempt": false,
+      "default_city_md": null,
+      "default_province_md": null,
+      "sort_order": 100,
+      "active": true
     }
   ],
-  "task_inheritance": [],
-  "generated_at": "2026-12-25T00:32:55.012754+00:00"
+  "task_inheritance": [
+    {
+      "province_id": 4,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    }
+  ],
+  "generated_at": "2026-12-25T23:01:04.900286+00:00"
 }
