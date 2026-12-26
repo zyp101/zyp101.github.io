@@ -276,15 +276,31 @@
       "id": 139,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县一月份生猪生产调查表",
       "content": "市县上报：1月26日-1月30日；省级上报：2月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "01-30",
       "default_province_md": "02-03",
+      "sort_order": 1,
+      "active": true
+    },
+    {
+      "id": 165,
+      "province_id": 1,
+      "survey_type_id": 2,
+      "table_no": "A208表",
+      "name": "主要畜禽大型养殖场（户）基本情况调查表",
+      "content": "",
+      "period": "年报",
+      "table_type": "基层定报表式",
+      "unit": "全部调查县(市区)",
+      "exempt": false,
+      "default_city_md": "12-28",
+      "default_province_md": "12-28",
       "sort_order": 1,
       "active": true
     },
@@ -311,9 +327,9 @@
       "table_no": "",
       "name": "生猪大县一月份生猪生产问卷",
       "content": "市县上报：2月5日前；省级上报：2月7日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "02-05",
       "default_province_md": "02-07",
@@ -340,12 +356,12 @@
       "id": 141,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县二月份生猪生产调查表",
       "content": "市县上报：2月26日-2月28日；省级上报：3月3日前",
       "period": "",
-      "table_type": "",
-      "unit": "",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "02-28",
       "default_province_md": "03-03",
@@ -375,9 +391,9 @@
       "table_no": "",
       "name": "生猪大县二月份生猪生产问卷",
       "content": "市县上报：3月5日前；省级上报：3月7日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "03-05",
       "default_province_md": "03-07",
@@ -404,12 +420,12 @@
       "id": 143,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209-A212表",
       "name": "一季度主要畜禽监测",
       "content": "市县上报：3月26日-3月30日；省级上报：4月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "季报",
+      "table_type": "基层定报表式",
+      "unit": "全部调查县(市区)",
       "exempt": false,
       "default_city_md": "03-30",
       "default_province_md": "04-03",
@@ -468,12 +484,12 @@
       "id": 145,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县四月份生猪生产调查表",
       "content": "市县上报：4月26日-4月30日；省级上报：5月3日前",
-      "period": "",
+      "period": "月报",
       "table_type": "",
-      "unit": "",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "04-30",
       "default_province_md": "05-03",
@@ -532,12 +548,12 @@
       "id": 147,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县五月份生猪生产调查表",
       "content": "市县上报：5月26日-5月30日；省级上报：6月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "05-30",
       "default_province_md": "06-03",
@@ -596,12 +612,12 @@
       "id": 149,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表-A212表",
       "name": "二季度主要畜禽监测",
       "content": "市县上报：6月26日-6月30日；省级上报：7月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "季报",
+      "table_type": "基层定报表式",
+      "unit": "全部调查县(市区)",
       "exempt": false,
       "default_city_md": "06-30",
       "default_province_md": "07-03",
@@ -660,12 +676,12 @@
       "id": 151,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县七月份生猪生产调查表",
       "content": "市县上报：7月26日-7月30日；省级上报：8月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "07-30",
       "default_province_md": "08-03",
@@ -724,12 +740,12 @@
       "id": 153,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县八月份生猪生产调查表",
       "content": "市县上报：8月26日-8月30日；省级上报：9月3日前",
-      "period": "",
+      "period": "月报",
       "table_type": "",
-      "unit": "",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "08-30",
       "default_province_md": "09-03",
@@ -788,12 +804,12 @@
       "id": 155,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表-A212表",
       "name": "三季度主要畜禽监测",
       "content": "市县上报：9月26日-9月30日；省级上报：10月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "季报",
+      "table_type": "基层定报表式",
+      "unit": "全部调查县(市区)",
       "exempt": false,
       "default_city_md": "09-30",
       "default_province_md": "10-03",
@@ -852,12 +868,12 @@
       "id": 157,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县十月份生猪生产调查表",
       "content": "市县上报：10月26日-10月30日；省级上报：11月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "10-30",
       "default_province_md": "11-03",
@@ -916,12 +932,12 @@
       "id": 159,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表",
       "name": "生猪大县十一月份生猪生产调查表",
       "content": "市县上报：11月26日-11月30日；省级上报：12月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "月报",
+      "table_type": "基层定报表式",
+      "unit": "生猪调查大县(市区)",
       "exempt": false,
       "default_city_md": "11-30",
       "default_province_md": "12-03",
@@ -980,12 +996,12 @@
       "id": 161,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A209表-A212表",
       "name": "四季度主要畜禽监测",
       "content": "市县上报：12月26日-12月30日；省级上报：1月3日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "季报",
+      "table_type": "基层定报表式",
+      "unit": "全部调查县(市区)",
       "exempt": false,
       "default_city_md": "12-30",
       "default_province_md": "01-03",
@@ -1041,22 +1057,6 @@
       "active": true
     },
     {
-      "id": 163,
-      "province_id": 1,
-      "survey_type_id": 2,
-      "table_no": "",
-      "name": "主要畜禽大型养殖场（户）基本情况调查表",
-      "content": "市县上报：12月18日-12月28日；省级上报：12月28日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
-      "exempt": false,
-      "default_city_md": "12-28",
-      "default_province_md": "12-28",
-      "sort_order": 25,
-      "active": true
-    },
-    {
       "id": 26,
       "province_id": 1,
       "survey_type_id": 1,
@@ -1076,12 +1076,12 @@
       "id": 164,
       "province_id": 1,
       "survey_type_id": 2,
-      "table_no": "",
+      "table_no": "A308表",
       "name": "非主要畜禽生产情况",
       "content": "市县上报：1月20日-2月10日；省级上报：2月15日前",
-      "period": "",
-      "table_type": "",
-      "unit": "",
+      "period": "年报",
+      "table_type": "基层定报表式",
+      "unit": "全部调查县(市区)",
       "exempt": false,
       "default_city_md": "02-10",
       "default_province_md": "02-15",
@@ -1731,11 +1731,377 @@
   ],
   "task_inheritance": [
     {
+      "province_id": 3,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 3,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
       "province_id": 4,
       "survey_type_id": 1,
       "source_province_id": 1,
       "source_survey_type_id": 1
+    },
+    {
+      "province_id": 4,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 5,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 5,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 6,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 6,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 7,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 7,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 8,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 8,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 9,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 9,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 10,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 10,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 11,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 11,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 12,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 12,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 13,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 13,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 14,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 14,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 15,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 15,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 16,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 16,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 17,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 17,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 18,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 18,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 19,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 19,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 20,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 20,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 21,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 21,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 22,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 22,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 23,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 23,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 24,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 24,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 25,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 25,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 26,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 26,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 27,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 27,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 28,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 28,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 29,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 29,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 30,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 30,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 31,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 31,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 32,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 32,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
+    },
+    {
+      "province_id": 33,
+      "survey_type_id": 1,
+      "source_province_id": 1,
+      "source_survey_type_id": 1
+    },
+    {
+      "province_id": 33,
+      "survey_type_id": 2,
+      "source_province_id": 1,
+      "source_survey_type_id": 2
     }
   ],
-  "generated_at": "2026-12-26T05:07:40.701609+00:00"
+  "generated_at": "2026-12-26T23:01:11.243179+00:00"
 }
