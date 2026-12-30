@@ -158,7 +158,7 @@
             <select id="taskType" style="min-width:150px" title="选择任务库所属业务"></select>
           </div>
         </div>
-        <div class="hint">先选择省份和业务，再查看或维护该任务库。当前为“<strong id="taskLibLabel">—</strong>”；其他省份和业务可在“任务继承”中继承任意其他任务库。</div>
+        <div class="hint">先选择省份和业务，再查看或维护该任务库。当前为“<strong id="taskLibLabel">—</strong>”；其他省份和业务可在“任务继承”中继承任意其他任务库。继承后的任务不是只读：在本省任务库中首次编辑、启用/停用或删除时，会自动复制为本省独立任务库并解除继承关系，不影响来源省。</div>
         <div id="taskMsg" class="msg"></div>
       </div>
       <div class="card">
@@ -192,6 +192,9 @@
           <div class="actions"><input id="taskSearch" placeholder="搜索表号/任务名称" style="width:220px"><span class="muted" id="taskCount"></span></div>
         </div>
         <div class="hint" id="taskInheritHint"></div>
+        <div class="actions" id="copyInheritedWrap" style="margin:8px 0 10px">
+          <button type="button" class="secondary small hidden" id="copyInheritedBtn">复制为本省任务库并编辑</button>
+        </div>
         <div class="table-wrap"><table>
           <thead><tr><th>ID</th><th>表号</th><th>任务名称</th><th>期别</th><th>市县 / 省级默认</th><th>状态</th><th>操作</th></tr></thead>
           <tbody id="taskBody"></tbody>
@@ -202,7 +205,7 @@
     <section id="tab-inheritance" class="tab-panel hidden">
       <div class="card">
         <h2>设置任务继承</h2>
-        <div class="hint">先选择目标“省份 + 业务”，再选择要继承的“另外某省 · 同一业务”。例如：江苏省农业调查继承安徽省农业调查。限制：不能继承自己，也不能形成循环继承（如 A 继承 B、B 又继承 A）；保存后，在该省的任务库中即可看到并使用继承来的任务。</div>
+        <div class="hint">先选择目标“省份 + 业务”，再选择要继承的“另外某省 · 同一业务”。例如：江苏省农业调查继承安徽省农业调查。限制：不能继承自己，也不能形成循环继承（如 A 继承 B、B 又继承 A）；保存后，在该省的任务库中即可看到并使用继承来的任务，也可直接在本省编辑、启用/停用或删除（首次修改会自动复制为本省独立任务库并解除继承，来源省不受影响）。</div>
         <form id="inheritForm">
           <div class="row">
             <div class="field"><label for="inheritTargetProvince">目标省份</label><select id="inheritTargetProvince"></select></div>
@@ -858,6 +861,8 @@
     const own = tasksForPair(lib.provinceId, lib.typeId);
     const activeOwn = activeTasksForPair(lib.provinceId, lib.typeId);
     const eff = resolveEffectiveLibrary(lib.provinceId, lib.typeId);
+    const copyBtn = $('copyInheritedBtn');
+    if (copyBtn) copyBtn.classList.add('hidden');
     if (activeOwn.length) {
       $('taskInheritHint').textContent = `当前任务库有启用中的自有任务 ${activeOwn.length} 条，展示和提醒优先使用本库任务。`;
     } else if (own.length) {
@@ -865,7 +870,11 @@
         ? `当前任务库有 ${own.length} 条自有任务但均已停用；展示和提醒将继承“${eff.label}”（${eff.count} 条）。下表仍显示自有任务，可重新启用。`
         : `当前任务库有 ${own.length} 条自有任务但均已停用，且未配置有效继承；下表仍显示自有任务，可重新启用。`;
     } else if (eff) {
-      $('taskInheritHint').textContent = `当前任务库暂无自有任务，下表显示继承自“${eff.label}”的任务（${eff.count} 条）。可直接在本省编辑、启用/停用或删除；首次操作会把继承任务复制为本省独立任务库并解除继承关系，不会影响来源省。`;
+      $('taskInheritHint').textContent = `当前任务库暂无自有任务，下表显示继承自“${eff.label}”的任务（${eff.count} 条）。继承任务不是只读：可直接在本省编辑、启用/停用或删除；首次操作会把继承任务复制为本省独立任务库并解除继承关系，不会影响来源省。也可点击下方按钮一次性复制后再编辑。`;
+      if (copyBtn) {
+        copyBtn.textContent = `复制为本省任务库（${eff.count} 条）并编辑`;
+        copyBtn.classList.remove('hidden');
+      }
     } else {
       $('taskInheritHint').textContent = '当前任务库暂无自有任务，也未配置有效继承；可在“任务继承”中选择同业务的其他省份作为来源，或直接在上方新增任务。';
     }
@@ -1001,6 +1010,19 @@
     if (!res.ok) return res;
     return { ok: true, taskId: res.detached ? Number(res.idMap.get(Number(id))) : Number(id), detached: res.detached };
   }
+
+  window.copyInheritedLibrary = async () => {
+    try {
+      const res = await materializeInheritedLibrary();
+      if (!res.ok) return;
+      if (res.detached) {
+        resetTaskForm();
+        msg('taskMsg', '已将继承任务复制为本省独立任务库并解除继承关系，现在可直接在本省编辑、启用/停用或删除，来源省不受影响。', true);
+      } else {
+        msg('taskMsg', '当前任务库已是本省独立任务库，无需复制。', true);
+      }
+    } catch (e) { msg('taskMsg', e.message, false); }
+  };
 
   window.editInheritedTask = async (id) => {
     try {
@@ -1233,6 +1255,7 @@
         <td>${esc(provinceName(spid) || spid)} · ${esc(typeName(stid) || stid)}</td>
         <td>${savedInheritStatus(pid, tid, cur)}</td>
         <td><div class="actions">
+          <button type="button" class="secondary small" onclick="maintainTaskLibrary(${pid}, ${tid})">维护任务</button>
           <button type="button" class="secondary small" onclick="editInheritance(${pid}, ${tid})">编辑</button>
           <button type="button" class="danger small" onclick="deleteInheritance(${pid}, ${tid})">删除</button>
         </div></td>
@@ -1278,6 +1301,19 @@
     rebuildInheritSourceProvinceOptions(cur ? cur.source_province_id : null);
     updateInheritFormStatus(false);
   }
+
+  window.maintainTaskLibrary = (pid, tid) => {
+    $('taskProvince').value = String(pid);
+    $('taskType').value = String(tid);
+    switchTab('tasks');
+    onTaskLibraryChange();
+    const eff = resolveEffectiveLibrary(pid, tid);
+    if (eff && eff.inherited) {
+      msg('taskMsg', `当前显示继承自“${eff.label}”的 ${eff.count} 条任务。可直接在本省编辑、启用/停用或删除；首次操作会先把继承任务复制为本省独立任务库并解除继承关系，来源省不受影响。`, true);
+    } else {
+      msg('taskMsg', `已切换到“${provinceName(pid) || pid} · ${typeName(tid) || tid}”任务库，可直接维护。`, true);
+    }
+  };
 
   window.editInheritance = (pid, tid) => {
     $('inheritTargetProvince').value = String(pid);
@@ -1355,7 +1391,10 @@
         }])
       });
       await loadBaseData();
-      msg('inheritanceMsg', `已保存：${provinceName(pid)} · ${typeName(tid)} 继承 ${provinceName(sp)} · ${typeName(tid)}。`, true);
+      $('taskProvince').value = String(pid);
+      $('taskType').value = String(tid);
+      renderTasks();
+      msg('inheritanceMsg', `已保存：${provinceName(pid)} · ${typeName(tid)} 继承 ${provinceName(sp)} · ${typeName(tid)}。可在下方点“维护任务”进入该省任务库；继承任务可直接在本省编辑，首次修改会复制为本省独立任务库并解除继承，来源省不受影响。`, true);
     } catch (e) { msg('inheritanceMsg', e.message, false); }
   }
 
@@ -1698,6 +1737,7 @@
     $('taskSearch').addEventListener('input', renderTasks);
     $('taskProvince').addEventListener('change', onTaskLibraryChange);
     $('taskType').addEventListener('change', onTaskLibraryChange);
+    $('copyInheritedBtn').addEventListener('click', window.copyInheritedLibrary);
     $('inheritForm').addEventListener('submit', saveInheritance);
     $('inheritTargetProvince').addEventListener('change', syncInheritFormFromTarget);
     $('inheritTargetType').addEventListener('change', syncInheritFormFromTarget);
