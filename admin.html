@@ -111,7 +111,7 @@
           </div>
           <div id="typeMsg" class="msg"></div>
         </form>
-        <div class="hint">业务用于区分不同的统计调查任务体系。系统默认保留“安徽省 · 农业调查”主任务库；其他省份和业务既可在“任务库”中单独维护任务，也可在“任务继承”中继承任意其他任务库。</div>
+        <div class="hint">业务用于区分不同的统计调查任务体系。系统默认保留“安徽省 · 农业调查”主任务库；其他省份和业务既可在“任务库”中单独维护任务，也可在“任务继承”中继承同业务的其他省份任务库（例如江苏农业调查继承安徽农业调查）。</div>
       </div>
       <div class="card">
         <div class="split"><h2>业务列表</h2><span class="muted" id="typeCount"></span></div>
@@ -184,7 +184,7 @@
             <button type="button" class="secondary" id="taskResetBtn">清空表单</button>
           </div>
         </form>
-        <div class="hint">任务保存到上方选中的“省份 + 业务”任务库。日期只填月日（如 <code>07-20</code>），不要填年份；每年自动循环。提醒截止日默认优先取市县时间，市县为空时取省级时间。</div>
+        <div class="hint">任务保存到上方选中的“省份 + 业务”任务库。日期只填月日（如 <code>07-20</code>），不要填年份；每年自动循环。提醒和展示会同时计算市县、省级两个截止节点，取最近的下一次到期日；市县期限过后省级期限尚未到时，会继续按省级节点提醒。</div>
       </div>
       <div class="card">
         <div class="split">
@@ -267,19 +267,19 @@
         <h2>创建录入员账号</h2>
         <form id="createClerkForm">
           <div class="field"><label for="clerkProvince">所属省份（用户名 = 省代码）</label><select id="clerkProvince" required></select></div>
-          <div class="field"><label for="clerkInitialPassword">初始密码</label><input id="clerkInitialPassword" type="password" autocomplete="new-password" minlength="6" maxlength="72" required placeholder="至少6位，建议8位以上"></div>
-          <div class="field"><label for="clerkInitialPassword2">确认初始密码</label><input id="clerkInitialPassword2" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></div>
+          <div class="field"><label for="clerkInitialPassword">初始密码</label><input id="clerkInitialPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required placeholder="至少8位，建议字母+数字+符号"></div>
+          <div class="field"><label for="clerkInitialPassword2">确认初始密码</label><input id="clerkInitialPassword2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
           <div class="actions"><button id="createClerkBtn" type="submit">创建录入员账号</button></div>
           <div id="accountMsg" class="msg"></div>
         </form>
-        <div class="hint">初始密码由管理员设置并告知录入员；创建后录入员用省份代码作为用户名登录，首次登录后可在“修改密码”中自行改密。已创建过的省份不可重复创建。</div>
+        <div class="hint">初始密码至少 8 位，不能使用 123456、12345678 等常见弱密码；管理员设置并告知录入员，创建后录入员用省份代码作为用户名登录，首次登录后可在“修改密码”中自行改密。已创建过的省份不可重复创建。</div>
       </div>
       <div class="card" id="resetClerkCard" style="max-width:560px;margin-top:14px">
         <h2>重置录入员密码</h2>
         <form id="resetClerkForm">
           <div class="field"><label for="resetClerkUsername">录入员（用户名 = 省代码）</label><select id="resetClerkUsername" required></select></div>
-          <div class="field"><label for="resetClerkPassword">新密码</label><input id="resetClerkPassword" type="password" autocomplete="new-password" minlength="6" maxlength="72" required placeholder="至少6位，建议8位以上"></div>
-          <div class="field"><label for="resetClerkPassword2">确认新密码</label><input id="resetClerkPassword2" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></div>
+          <div class="field"><label for="resetClerkPassword">新密码</label><input id="resetClerkPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required placeholder="至少8位，建议字母+数字+符号"></div>
+          <div class="field"><label for="resetClerkPassword2">确认新密码</label><input id="resetClerkPassword2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
           <div class="actions"><button id="resetClerkBtn" type="submit">重置录入员密码</button></div>
           <div id="resetClerkMsg" class="msg"></div>
         </form>
@@ -292,12 +292,12 @@
         <h2>修改登录密码</h2>
         <form id="passwordForm">
           <div class="field"><label for="currentPassword">当前密码</label><input id="currentPassword" type="password" autocomplete="current-password" required></div>
-          <div class="field"><label for="newPassword">新密码</label><input id="newPassword" type="password" autocomplete="new-password" minlength="6" required></div>
-          <div class="field"><label for="confirmPassword">确认新密码</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" required></div>
+          <div class="field"><label for="newPassword">新密码</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
+          <div class="field"><label for="confirmPassword">确认新密码</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
           <div class="actions"><button id="changePasswordBtn" type="submit">保存新密码</button></div>
           <div id="passwordMsg" class="msg"></div>
         </form>
-        <div class="hint">新密码至少 6 位。修改成功后系统会立即退出当前登录，请使用新密码重新登录。录入员忘记密码时，可由管理员在“账号管理”中重置。</div>
+        <div class="hint">新密码至少 8 位，不能使用 123456、12345678 等常见弱密码。修改成功后系统会立即退出当前登录，请使用新密码重新登录。录入员忘记密码时，可由管理员在“账号管理”中重置。</div>
       </div>
     </section>
   </div>
@@ -1552,13 +1552,21 @@
     }
   }
 
+  function passwordProblem(pwd) {
+    if (pwd.length < 8 || pwd.length > 72) return '密码长度需在 8 到 72 位之间。';
+    const weak = new Set(['123456', '12345678', '123456789', 'password', '11111111', '88888888', '87654321']);
+    if (weak.has(String(pwd).toLowerCase())) return '不能使用常见弱密码，请设置更复杂的密码。';
+    return '';
+  }
+
   async function createClerk(evt) {
     evt.preventDefault();
     const pid = Number($('clerkProvince').value || 0);
     if (!pid) return msg('accountMsg', '请选择要分配录入员账号的省份。', false);
     const pwd = $('clerkInitialPassword').value;
     const pwd2 = $('clerkInitialPassword2').value;
-    if (pwd.length < 6 || pwd.length > 72) return msg('accountMsg', '初始密码长度需在 6 到 72 位之间。', false);
+    const problem = passwordProblem(pwd);
+    if (problem) return msg('accountMsg', problem, false);
     if (pwd !== pwd2) return msg('accountMsg', '两次输入的初始密码不一致。', false);
     const btn = $('createClerkBtn');
     btn.disabled = true; btn.textContent = '创建中…';
@@ -1589,7 +1597,8 @@
     if (!username) return msg('resetClerkMsg', '请选择要重置密码的录入员账号。', false);
     const pwd = $('resetClerkPassword').value;
     const pwd2 = $('resetClerkPassword2').value;
-    if (pwd.length < 6 || pwd.length > 72) return msg('resetClerkMsg', '新密码长度需在 6 到 72 位之间。', false);
+    const problem = passwordProblem(pwd);
+    if (problem) return msg('resetClerkMsg', problem, false);
     if (pwd !== pwd2) return msg('resetClerkMsg', '两次输入的新密码不一致。', false);
     const btn = $('resetClerkBtn');
     btn.disabled = true; btn.textContent = '重置中…';
@@ -1615,7 +1624,8 @@
     const next = $('newPassword').value;
     const confirm = $('confirmPassword').value;
     if (!current) return msg('passwordMsg', '请输入当前密码。', false);
-    if (next.length < 6) return msg('passwordMsg', '新密码至少需要 6 位。', false);
+    const problem = passwordProblem(next);
+    if (problem) return msg('passwordMsg', problem, false);
     if (next !== confirm) return msg('passwordMsg', '两次输入的新密码不一致。', false);
     if (next === current) return msg('passwordMsg', '新密码不能与当前密码相同。', false);
     const btn = $('changePasswordBtn');
